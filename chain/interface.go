@@ -21,6 +21,7 @@ func BackEnds() []string {
 	return []string{
 		"lbrycrd",
 		"lbcd",
+		"neutrino",
 	}
 }
 
