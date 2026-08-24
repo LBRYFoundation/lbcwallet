@@ -22,7 +22,11 @@ go build .
 
 ## **lbcd** & **lbcwallet**
 
-`lbcwallet` is not an SPV client and requires connecting to a `lbcd` node for asynchronous blockchain queries and notifications over websockets.
+By default the **`lbcwallet` daemon** still connects to a full node (`lbcd`) over JSON-RPC/websockets for chain data.
+
+The **wallet library** can also sync as a light client: `chain.NeutrinoClient` implements `chain.Interface` on top of [Neutrino for LBC](https://github.com/realrouse/lbcd-spv). Callers (for example a native dcrdex/Bison SPV wallet) construct a `neutrino.ChainService` and wrap it with `chain.NewNeutrinoClient`. Compact-filter **full nodes** (`lbcd` with filters left on, P2P `:9246`) are still required; this is not a replacement for `lbcd`.
+
+The default daemon still requires connecting to a `lbcd` node for asynchronous blockchain queries and notifications over websockets.
 
 lbcwallet can serve wallet related RPCs and proxy lbcd RPCs to the assocated lbcd. It's sufficient for a user to connect just the **lbcwallet** instead of both.
 
